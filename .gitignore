@@ -1,0 +1,16 @@
+.venv/
+.env
+__pycache__/
+*.py[cod]
+db.sqlite3
+media/*
+!media/products/
+media/products/*
+!media/products/seed/
+media/products/seed/*
+!media/products/seed/*.jpg
+!media/products/canvas-tote.jpg
+!media/products/classic-notebook.jpg
+!media/products/smartcart-placeholder.jpg
+!media/products/travel-mug.jpg
+!media/products/wireless-headphones.jpg

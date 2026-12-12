@@ -1,0 +1,7 @@
+Django==6.1.4
+djangorestframework==3.18.3
+djangorestframework-simplejwt==5.5.1
+Pillow==13.0.0
+razorpay==1.4.2
+python-dotenv==1.1.1
+setuptools<81
