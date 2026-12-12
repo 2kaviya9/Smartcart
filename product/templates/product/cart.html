@@ -1,0 +1,33 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SmartCart | Your Cart</title>
+    <link rel="stylesheet" href="{% static 'product/shop.css' %}">
+</head>
+<body>
+    {% include "product/includes/store_header.html" %}
+    <main class="shop-main">
+        <section class="intro">
+            <p class="eyebrow">YOUR SMARTCART</p>
+            <h1>Your cart</h1>
+            <p>Review your items before placing your order.</p>
+        </section>
+        <p class="page-message" data-page-message role="status" aria-live="polite">
+            Loading your cart...
+        </p>
+        <section class="cart-page-items" data-cart-items aria-label="Cart items"></section>
+        <section class="checkout-summary" data-checkout-summary hidden>
+            <p>Order total <strong data-cart-total>₹0.00</strong></p>
+            <button type="button" data-checkout>Checkout and place order</button>
+        </section>
+        <p class="checkout-message" data-checkout-message role="status" aria-live="polite"></p>
+        <a class="continue-link" href="/shop/">Continue shopping</a>
+    </main>
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <script src="{% static 'product/store.js' %}" defer></script>
+    <script src="{% static 'product/cart.js' %}" defer></script>
+</body>
+</html>

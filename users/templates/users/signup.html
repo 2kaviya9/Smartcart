@@ -1,0 +1,52 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sign up | SmartCart</title>
+    <link rel="stylesheet" href="{% static 'users/auth.css' %}">
+</head>
+<body>
+    <main>
+        <div class="brand" aria-label="SmartCart">
+            <img src="{% static 'users/smartcart-mark.svg' %}" alt="">
+            <span>SmartCart</span>
+        </div>
+        <h1>Create an account</h1>
+        <form data-auth-form data-api-url="/api/users/signup/" enctype="multipart/form-data">
+            <label for="username">Username</label>
+            <input id="username" name="username" autocomplete="username" required>
+
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" required>
+
+            <label for="name">Name</label>
+            <input id="name" name="name" autocomplete="name" required>
+
+            <label for="role">Account type</label>
+            <select id="role" name="role">
+                <option value="buyer">Buyer</option>
+                <option value="seller">Seller</option>
+            </select>
+
+            <label for="phone_number">Phone number</label>
+            <input id="phone_number" name="phone_number" type="tel" autocomplete="tel">
+
+            <label for="profile_image">Profile image</label>
+            <input id="profile_image" name="profile_image" type="file" accept="image/*">
+
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" autocomplete="new-password" required>
+
+            <label for="password_confirm">Confirm password</label>
+            <input id="password_confirm" name="password_confirm" type="password" autocomplete="new-password" required>
+
+            <button type="submit">Sign up</button>
+            <p data-form-message role="status" aria-live="polite"></p>
+        </form>
+        <p>Already have an account? <a href="/login/">Log in</a></p>
+    </main>
+    <script src="{% static 'users/auth.js' %}" defer></script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SmartCart | My Orders</title>
+    <link rel="stylesheet" href="{% static 'product/shop.css' %}">
+</head>
+<body>
+    {% include "product/includes/store_header.html" %}
+    <main class="shop-main">
+        <section class="intro">
+            <p class="eyebrow">YOUR SMARTCART</p>
+            <h1>My Orders</h1>
+            <p>Review your order history, payment status, and delivery addresses.</p>
+        </section>
+        <p class="page-message" data-page-message role="status" aria-live="polite">
+            Loading your orders...
+        </p>
+        <section class="order-list" data-orders-list aria-label="Your orders"></section>
+        <a class="continue-link" href="/shop/">Continue shopping</a>
+    </main>
+    <script src="{% static 'product/store.js' %}" defer></script>
+    <script src="{% static 'product/orders.js' %}" defer></script>
+</body>
+</html>

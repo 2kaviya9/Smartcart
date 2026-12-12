@@ -1,0 +1,70 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SmartCart | Products</title>
+    <link rel="stylesheet" href="{% static 'product/shop.css' %}">
+</head>
+<body>
+    {% include "product/includes/store_header.html" %}
+
+    <main class="shop-main">
+        <section class="intro">
+            <p class="eyebrow">SMARTER SHOPPING STARTS HERE</p>
+            <h1 data-shop-title>Product collection</h1>
+            <p data-shop-description>Discover products selected for you.</p>
+        </section>
+
+        <p class="page-message" data-page-message role="status" aria-live="polite">Loading your products...</p>
+
+        <section class="seller-panel" data-seller-panel hidden>
+            <div>
+                <p class="eyebrow">SELLER STUDIO</p>
+                <h2>Add a product</h2>
+                <p class="panel-description">Add an item to your own SmartCart product list.</p>
+            </div>
+            <form data-product-form enctype="multipart/form-data">
+                <label for="product-name">Product name</label>
+                <input id="product-name" name="name" maxlength="255" required>
+
+                <label for="product-id">Product ID</label>
+                <input id="product-id" name="product_id" maxlength="100" required>
+
+                <label for="product-category">Category</label>
+                <select id="product-category" name="category" required>
+                    <option value="">Choose a category</option>
+                </select>
+
+                <label for="product-price">Price (INR)</label>
+                <input id="product-price" name="price" type="number" min="0.01" step="0.01" required>
+
+                <label for="product-quantity">Quantity</label>
+                <input id="product-quantity" name="quantity" type="number" min="0" value="0" required>
+
+                <label for="product-description">Description</label>
+                <textarea id="product-description" name="description" rows="4" required></textarea>
+
+                <label for="product-image">Product image</label>
+                <input id="product-image" name="image" type="file" accept="image/*" required>
+
+                <button type="submit">Add product</button>
+                <p class="form-message" data-form-message role="status" aria-live="polite"></p>
+            </form>
+        </section>
+
+        <section class="catalog" aria-label="Products">
+            <div class="catalog-heading">
+                <h2 data-list-title>Products</h2>
+                <span data-product-count></span>
+            </div>
+            <nav class="category-scroll" data-category-filters aria-label="Filter products by category"></nav>
+            <div class="product-grid" data-product-grid></div>
+        </section>
+    </main>
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <script src="{% static 'product/store.js' %}" defer></script>
+    <script src="{% static 'product/shop.js' %}" defer></script>
+</body>
+</html>

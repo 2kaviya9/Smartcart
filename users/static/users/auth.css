@@ -1,0 +1,204 @@
+:root {
+    color-scheme: light;
+    --royal: #32116b;
+    --royal-light: #5b35a4;
+    --gold: #c9a45c;
+    --ink: #241a35;
+    --muted: #766d82;
+    --line: #e8e2ef;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    padding: 48px 20px;
+    display: grid;
+    place-items: center;
+    color: var(--ink);
+    background:
+        radial-gradient(ellipse at 12% 14%, rgba(201, 164, 92, 0.18), transparent 34%),
+        radial-gradient(ellipse at 88% 82%, rgba(103, 65, 169, 0.22), transparent 38%),
+        linear-gradient(135deg, #f8f5fb, #f0ebf7);
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+main {
+    width: min(100%, 480px);
+    padding: clamp(28px, 6vw, 48px);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.94);
+    box-shadow: 0 24px 70px rgba(48, 25, 82, 0.14);
+}
+
+main::before {
+    content: "";
+    display: block;
+    width: 48px;
+    height: 4px;
+    margin-bottom: 24px;
+    border-radius: 99px;
+    background: linear-gradient(90deg, var(--royal), var(--gold));
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 28px;
+    color: var(--royal);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+}
+
+.brand img {
+    width: 40px;
+    height: 40px;
+}
+
+h1 {
+    margin: 0 0 28px;
+    color: var(--royal);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(2rem, 7vw, 2.5rem);
+    font-weight: 600;
+    letter-spacing: -0.04em;
+}
+
+form {
+    display: grid;
+    gap: 10px;
+}
+
+label {
+    margin-top: 8px;
+    color: #443750;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+input,
+select {
+    width: 100%;
+    min-height: 46px;
+    padding: 11px 13px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    outline: none;
+    background: #fcfbfd;
+    color: var(--ink);
+    font: inherit;
+    transition: border-color 160ms ease, box-shadow 160ms ease, background 160ms ease;
+}
+
+input:focus,
+select:focus {
+    border-color: var(--royal-light);
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(91, 53, 164, 0.13);
+}
+
+select {
+    cursor: pointer;
+}
+
+input[type="file"] {
+    padding: 8px;
+    color: var(--muted);
+    font-size: 0.88rem;
+}
+
+input[type="file"]::file-selector-button {
+    margin-right: 10px;
+    padding: 6px 10px;
+    border: 0;
+    border-radius: 7px;
+    background: #eee8f7;
+    color: var(--royal);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+button {
+    min-height: 48px;
+    margin-top: 14px;
+    border: 0;
+    border-radius: 10px;
+    background: linear-gradient(110deg, var(--royal), var(--royal-light));
+    box-shadow: 0 8px 18px rgba(50, 17, 107, 0.2);
+    color: #fff;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 160ms ease, box-shadow 160ms ease, opacity 160ms ease;
+}
+
+button:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 11px 22px rgba(50, 17, 107, 0.27);
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 3px;
+}
+
+button:disabled {
+    opacity: 0.65;
+    cursor: wait;
+}
+
+[data-form-message] {
+    min-height: 1.25em;
+    margin: 4px 0 0;
+    color: var(--royal);
+    font-size: 0.9rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+main > p {
+    margin: 22px 0 0;
+    color: var(--muted);
+    font-size: 0.93rem;
+    text-align: center;
+}
+
+a {
+    color: var(--royal-light);
+    font-weight: 700;
+    text-decoration-color: rgba(91, 53, 164, 0.35);
+    text-underline-offset: 3px;
+}
+
+a:hover {
+    color: var(--royal);
+    text-decoration-color: currentColor;
+}
+
+@media (max-width: 520px) {
+    body {
+        padding: 24px 14px;
+    }
+
+    main {
+        border-radius: 18px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}

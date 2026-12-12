@@ -1,0 +1,27 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SmartCart | Wishlist</title>
+    <link rel="stylesheet" href="{% static 'product/shop.css' %}">
+</head>
+<body>
+    {% include "product/includes/store_header.html" %}
+    <main class="shop-main">
+        <section class="intro">
+            <p class="eyebrow">SAVED FOR LATER</p>
+            <h1>Your wishlist</h1>
+            <p>Keep the products you love close at hand.</p>
+        </section>
+        <p class="page-message" data-page-message role="status" aria-live="polite">
+            Loading your wishlist...
+        </p>
+        <section class="product-grid" data-wishlist-items aria-label="Wishlist items"></section>
+        <a class="continue-link" href="/shop/">Continue shopping</a>
+    </main>
+    <script src="{% static 'product/store.js' %}" defer></script>
+    <script src="{% static 'product/wishlist.js' %}" defer></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+{% load static %}
+<header class="shop-header">
+    <a class="brand" href="/shop/" aria-label="SmartCart home">
+        <img src="{% static 'users/smartcart-mark.svg' %}" alt="">
+        <span>SmartCart</span>
+    </a>
+    <div class="account">
+        <div class="account-profile">
+            <span class="account-name" data-account-name></span>
+            <span class="account-phone" data-account-phone></span>
+        </div>
+        <span class="role-badge" data-account-role></span>
+        <a class="store-link" href="/orders/" data-orders-link hidden>My Orders</a>
+        <a class="store-link" href="/cart/" data-cart-link hidden>
+            Cart <span data-cart-count>0</span>
+        </a>
+        <a class="store-link wishlist-link" href="/wishlist/" data-wishlist-link hidden>
+            Wishlist <span data-wishlist-count>0</span>
+        </a>
+        <button type="button" class="logout-button" data-logout>Log out</button>
+    </div>
+</header>
+<dialog class="shipping-address-dialog" data-shipping-address-dialog aria-labelledby="shipping-address-title">
+    <form data-shipping-address-form>
+        <p class="eyebrow">DELIVERY DETAILS</p>
+        <h2 id="shipping-address-title">Where should we deliver?</h2>
+        <p class="panel-description">
+            Include your house or building, street, city, state, and postal code.
+        </p>
+        <label for="shipping-address">Delivery address</label>
+        <textarea
+            id="shipping-address"
+            name="shipping_address"
+            rows="5"
+            maxlength="1000"
+            autocomplete="street-address"
+            required
+        ></textarea>
+        <div class="shipping-address-actions">
+            <button type="button" class="logout-button" data-shipping-address-cancel>
+                Cancel
+            </button>
+            <button type="submit">Continue to payment</button>
+        </div>
+    </form>
+</dialog>
