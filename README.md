@@ -11,6 +11,47 @@ python manage.py migrate
 python manage.py runserver
 ```
 
+## Deploy to Vercel
+
+Vercel runs Django as a serverless function. Its local filesystem is temporary,
+so production needs a persistent database and media store. This project is
+configured for PostgreSQL (for example, Neon) and Cloudinary. Their free plans
+have separate usage limits.
+
+1. Create a PostgreSQL database and a Cloudinary account. Keep both connection
+   URLs private.
+2. Import this repository into Vercel. Set the project root to the directory
+   containing `manage.py`, `requirements.txt`, and `vercel.json`.
+3. Add these Vercel environment variables for Development, Preview, and
+   Production:
+   - `DEBUG=False`
+   - `DJANGO_SECRET_KEY` — generate one with
+     `python -c "from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())"`
+   - `DATABASE_URL` — the PostgreSQL connection URL (use the provider's SSL
+     connection URL)
+   - `CLOUDINARY_URL` — the Cloudinary API environment URL
+   - `RAZORPAY_KEY_ID` and `RAZORPAY_KEY_SECRET` — test keys initially; use live
+     keys only when ready to accept real payments
+   - `ALLOWED_HOSTS` — optional; defaults to `*.vercel.app`, add your custom
+     domain here if you use one
+   - `CSRF_TRUSTED_ORIGINS` — add your custom domain as an `https://` origin if
+     you use one
+4. Deploy. Vercel detects the Django app from `manage.py` and collects static
+   files during the build.
+5. Link this local folder to the Vercel project with `vercel link`, then pull
+   the environment variables and migrate the database. Upload the checked-in
+   starter images to Cloudinary as well:
+
+   ```powershell
+   vercel env pull .env.local
+   python manage.py migrate
+   python manage.py sync_cloudinary_media
+   ```
+
+   Run those commands from the same project root. `.env.local` is ignored by
+   Git. Local SQLite data is not copied to the production database; export and
+   import it separately if you need to keep existing records.
+
 ## Razorpay test payments
 
 Update the ignored `.env` file in the project root with your Razorpay **Test

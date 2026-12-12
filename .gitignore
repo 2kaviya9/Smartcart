@@ -1,8 +1,10 @@
 .venv/
 .env
+.env.local
 __pycache__/
 *.py[cod]
 db.sqlite3
+staticfiles/
 media/*
 !media/products/
 media/products/*
@@ -14,3 +16,4 @@ media/products/seed/*
 !media/products/smartcart-placeholder.jpg
 !media/products/travel-mug.jpg
 !media/products/wireless-headphones.jpg
+/migratuions/
